@@ -1,0 +1,56 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Artefactos de build
+dist/
+build/
+*.tsbuildinfo
+
+# Mutación / tests
+.stryker-tmp/
+.coverage
+htmlcov/
+coverage/
+reports/
+
+# Playwright (puerta e2e, paso 12 de identidad_visual)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Verificación en vivo (experimentos contra navegador real, nunca se versionan)
+.experimentos-tmp/
+
+# Datos de las apps de ejemplo
+.notes.json
+*.notes.json
+.notes_*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Rust
+target/
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Memoria organizacional (caché local; se regenera con scripts/sync-memoria.*)
+.memoria-cache/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

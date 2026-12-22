@@ -1,0 +1,110 @@
+.formulario {
+  @include tarjeta;
+  padding: espaciado(32);
+  display: flex;
+  flex-direction: column;
+  gap: espaciado(16);
+
+  &:hover {
+    box-shadow: var(--sombra-reposo);
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--color-tinta);
+    font-family: var(--fuente-titulares);
+    font-size: paso-tipografico(1);
+    font-weight: 600;
+  }
+
+  label {
+    font-size: paso-tipografico(-1);
+    font-weight: 600;
+    color: var(--color-tinta);
+  }
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: espaciado(8);
+  }
+  .filaDoble {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: espaciado(16);
+  }
+
+  input,
+  select,
+  textarea {
+    @include foco-visible;
+    @include area-tactil-minima;
+    padding-inline: espaciado(12);
+    border: $ancho-borde-control solid var(--color-borde-control);
+    border-radius: $radio-medio;
+    background-color: var(--color-superficie-elevada);
+    color: inherit;
+    font-size: paso-tipografico(0);
+    min-height: $altura-control-media;
+  }
+
+  textarea {
+    padding-block: espaciado(8);
+    min-height: calc(#{$altura-control-media} + #{espaciado(64)});
+    resize: vertical;
+  }
+  .grupoConsentimiento {
+    display: flex;
+    align-items: center;
+    gap: espaciado(8);
+    label {
+      font-size: paso-tipografico(-1);
+      font-weight: 400;
+      color: var(--color-texto-suave);
+      line-height: 1.5;
+    }
+    a {
+      @include area-tactil-minima;
+      display: inline-block;
+    }
+  }
+
+  input[type='checkbox'] {
+    width: auto;
+    min-width: $area-tactil-minima;
+    min-height: $area-tactil-minima;
+    accent-color: var(--color-primario);
+  }
+
+  a {
+    @include foco-visible;
+  }
+  p {
+    margin: 0;
+    font-size: paso-tipografico(-1);
+    color: var(--color-texto-suave);
+  }
+  button {
+    @include boton-primario;
+    align-self: stretch;
+  }
+}
+
+.confirmacion {
+  @include tarjeta;
+  padding: espaciado(32);
+
+  h2 {
+    font-family: var(--fuente-titulares);
+    font-size: paso-tipografico(3);
+    margin-block-end: espaciado(12);
+  }
+
+  a {
+    @include foco-visible;
+  }
+
+  button {
+    @include boton-fantasma;
+    margin-block-start: espaciado(16);
+  }
+}

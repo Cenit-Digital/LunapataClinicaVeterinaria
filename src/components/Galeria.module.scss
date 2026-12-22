@@ -1,0 +1,119 @@
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: espaciado(16);
+  width: calc(100% - 2 * var(--sangrado-lateral));
+  max-width: $ancho-maximo-contenedor;
+  margin-inline: auto;
+}
+
+.texto {
+  max-width: 56ch;
+}
+.cabecera h2 {
+  margin: 0;
+  color: var(--color-tinta);
+  font-size: paso-tipografico(4);
+}
+.aviso {
+  margin: espaciado(16) 0 0;
+  color: var(--color-texto-suave);
+  font-size: paso-tipografico(0);
+  line-height: 1.7;
+}
+
+.controles {
+  display: flex;
+  gap: espaciado(8);
+
+  button {
+    @include foco-visible;
+    display: inline-grid;
+    place-items: center;
+    width: $altura-control-media;
+    height: $altura-control-media;
+    padding: 0;
+    border: $ancho-borde-control solid var(--color-borde-control);
+    border-radius: $radio-circulo;
+    background-color: var(--color-superficie);
+    color: var(--color-tinta);
+    cursor: pointer;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: border-color 150ms ease-out;
+    }
+
+    &:hover {
+      border-color: var(--color-primario);
+    }
+  }
+
+  svg {
+    width: espaciado(16);
+    height: espaciado(16);
+  }
+}
+$inicio-de-columna: max(var(--sangrado-lateral), calc((100% - #{$ancho-maximo-contenedor}) / 2));
+
+.pista {
+  display: flex;
+  gap: espaciado(16);
+  margin-block-start: clamp(#{espaciado(24)}, 4vw, #{espaciado(48)});
+  padding-block: espaciado(8) espaciado(24);
+  padding-inline-start: $inicio-de-columna;
+  padding-inline-end: var(--sangrado-lateral);
+  scroll-padding-inline-start: $inicio-de-columna;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+  scroll-snap-type: x mandatory;
+
+  @include foco-visible;
+  figure {
+    @include tarjeta;
+    flex: 0 0 clamp(240px, 32vw, 360px);
+    margin: 0;
+    scroll-snap-align: start;
+    &:hover {
+      box-shadow: var(--sombra-reposo);
+    }
+
+    img {
+      @include hueco-de-imagen(4, 3);
+    }
+
+    figcaption {
+      padding: espaciado(12) espaciado(16) espaciado(16);
+    }
+
+    .nombre {
+      display: block;
+      color: var(--color-tinta);
+      font-family: var(--fuente-titulares);
+      font-size: paso-tipografico(0);
+      font-weight: 600;
+    }
+
+    .pie {
+      display: block;
+      margin-block-start: espaciado(4);
+      color: var(--color-texto-suave);
+      font-size: paso-tipografico(-1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    figure img {
+      transition: transform 400ms ease-out;
+    }
+
+    figure:hover img {
+      transform: scale(1.07);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,218 @@
+@use 'sass:map';
+@use 'sass:math';
+$escala-tipografica: (
+  -2: 10.24px,
+  -1: 12.8px,
+  0: 16px,
+  1: 20px,
+  2: 25px,
+  3: 31.25px,
+  4: clamp(28px, 4.2vw, 46px),
+  5: clamp(33px, 6.4vw, 68px),
+);
+
+@function paso-tipografico($paso) {
+  @return map.get($escala-tipografica, $paso);
+}
+$escala-espaciado: (
+  4: 4px,
+  8: 8px,
+  12: 12px,
+  16: 16px,
+  24: 24px,
+  32: 32px,
+  48: 48px,
+  64: 64px,
+  96: 96px,
+);
+
+@function espaciado($paso) {
+  @return map.get($escala-espaciado, $paso);
+}
+$grosor-foco: 2px;
+
+@mixin foco-visible {
+  &:focus-visible {
+    outline: $grosor-foco solid var(--color-foco);
+    outline-offset: $grosor-foco;
+  }
+}
+$area-tactil-minima: 24px;
+
+@mixin area-tactil-minima {
+  min-width: $area-tactil-minima;
+  min-height: $area-tactil-minima;
+}
+$radio-pequeno: espaciado(4);
+$radio-medio: espaciado(12);
+$radio-grande: espaciado(24);
+$radio-completo: 999px;
+$radio-circulo: 50%;
+$ancho-borde-fino: math.div(espaciado(4), 4); // 1px — perímetro decorativo, separadores
+$ancho-borde-control: math.div(espaciado(4), 4) * 1.5; // 1.5px — el borde que IDENTIFICA un control
+$altura-control-pequena: $area-tactil-minima + espaciado(16); // 24 + 16 = 40px
+$altura-control-media: $area-tactil-minima + espaciado(24); // 24 + 24 = 48px
+$altura-control-grande: $area-tactil-minima + espaciado(32); // 24 + 32 = 56px
+$ancho-maximo-contenedor: 1220px;
+
+@mixin contenedor {
+  width: 100%;
+  max-width: $ancho-maximo-contenedor;
+  margin-inline: auto;
+  padding-inline: espaciado(24);
+}
+@mixin tarjeta {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-superficie);
+  border: $ancho-borde-fino solid var(--color-borde);
+  border-radius: $radio-grande;
+  box-shadow: var(--sombra-reposo);
+  overflow: hidden;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: box-shadow 300ms ease-out;
+  }
+
+  &:hover {
+    box-shadow: var(--sombra-elevada);
+  }
+}
+@mixin fila-de-accion-de-tarjeta {
+  margin-block-start: auto;
+  padding-block-start: espaciado(16);
+  border-block-start: $ancho-borde-fino solid var(--color-borde);
+}
+@mixin hueco-de-imagen($ancho, $alto) {
+  aspect-ratio: #{$ancho} / #{$alto};
+  width: 100%;
+  height: auto;
+  background-color: var(--color-fondo-alterno);
+  object-fit: cover;
+  display: block;
+}
+@mixin boton-primario {
+  @include foco-visible;
+  @include area-tactil-minima;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: espaciado(8);
+  min-height: $altura-control-grande;
+  padding-inline: espaciado(24);
+  border: none;
+  border-radius: $radio-completo;
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+  font-weight: 700;
+  font-size: paso-tipografico(0);
+  cursor: pointer;
+  text-decoration: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 150ms ease-out;
+  }
+
+  &:hover {
+    background-color: var(--color-primario-fuerte);
+  }
+}
+@mixin boton-fantasma {
+  @include foco-visible;
+  @include area-tactil-minima;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: espaciado(8);
+  min-height: $altura-control-media;
+  padding-inline: espaciado(24);
+  border: $ancho-borde-control solid var(--color-borde-control);
+  border-radius: $radio-completo;
+  background-color: transparent;
+  color: var(--color-texto);
+  font-weight: 600;
+  font-size: paso-tipografico(0);
+  cursor: pointer;
+  text-decoration: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: border-color 150ms ease-out;
+  }
+
+  &:hover {
+    border-color: var(--color-primario);
+  }
+}
+@mixin pildora-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: espaciado(12);
+  padding-block: espaciado(4);
+  border-radius: $radio-completo;
+  background-color: var(--color-acento-suave);
+  color: var(--color-acento-tinta);
+  font-size: paso-tipografico(-1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@mixin pildora-filtro {
+  @include foco-visible;
+  @include area-tactil-minima;
+  display: inline-flex;
+  align-items: center;
+  min-height: $altura-control-pequena;
+  padding-inline: espaciado(16);
+  border-radius: $radio-completo;
+  border: $ancho-borde-fino solid var(--color-borde);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: paso-tipografico(-1);
+  font-weight: 600;
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      border-color 150ms ease-out;
+  }
+
+  &[aria-pressed='true'] {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-sobre-primario);
+  }
+}
+@mixin eyebrow {
+  display: block;
+  margin-block-end: espaciado(4);
+  font-size: paso-tipografico(-1);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-acento-tinta);
+}
+@mixin prosa {
+  font-size: paso-tipografico(1);
+  line-height: 1.8;
+  color: var(--color-texto);
+
+  p {
+    margin-block-end: espaciado(16);
+  }
+
+  h2 {
+    font-family: var(--fuente-titulares);
+    font-size: paso-tipografico(3);
+    margin-block: espaciado(32) espaciado(16);
+  }
+
+  blockquote {
+    margin-block: espaciado(24);
+    padding-inline-start: espaciado(16);
+    border-inline-start: $ancho-borde-control solid var(--color-acento-tinta);
+    color: var(--color-texto-suave);
+    font-style: italic;
+  }
+}

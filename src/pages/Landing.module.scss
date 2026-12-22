@@ -1,0 +1,49 @@
+.seccion {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  padding-inline: var(--sangrado-lateral);
+
+  > * {
+    width: 100%;
+    max-width: $ancho-maximo-contenedor;
+    margin-inline: auto;
+    padding-block: var(--ritmo-seccion);
+  }
+}
+
+.seccionHero {
+  background-color: var(--color-fondo);
+
+  > * {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0;
+  }
+}
+
+.seccionAlterna {
+  background-color: var(--color-fondo-alterno);
+  color: var(--color-texto);
+  padding-inline: var(--sangrado-lateral);
+
+  > * {
+    width: 100%;
+    max-width: $ancho-maximo-contenedor;
+    margin-inline: auto;
+    padding-block: var(--ritmo-seccion);
+  }
+}
+.seccionGaleria {
+  padding-inline: 0;
+
+  > * {
+    max-width: none;
+  }
+}
+.seccionContacto > [data-contacto-contenido] {
+  --hueco-contacto: clamp(#{espaciado(24)}, 3vw, 34px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(max(320px, calc((100% - var(--hueco-contacto)) / 2)), 100%), 1fr));
+  align-items: start;
+  gap: var(--hueco-contacto);
+}

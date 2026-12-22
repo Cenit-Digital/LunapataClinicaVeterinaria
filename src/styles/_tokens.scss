@@ -1,0 +1,143 @@
+
+:root {
+  --color-fondo: #F8FAFC;
+  --color-fondo-alterno: #EDF2F9;
+  --color-superficie: #FFFFFF;
+  --color-superficie-elevada: #FBFDFF;
+  --color-borde: #DADEE3;
+  --color-borde-control: #5E6E88;
+  --color-tinta: #0B1B33;
+  --color-texto: #3C4C66;
+  --color-texto-suave: #5E6E88;
+  --color-primario: #1E40AF;
+  --color-primario-fuerte: #1B3796;
+  --color-sobre-primario: #FFFFFF;
+  --color-acento: #10B981;
+  --color-acento-tinta: #047857;
+  --color-acento-suave: #E7F8F1;
+  --color-urgencia: #DC2626;
+  --color-urgencia-suave: #FEE9E9;
+  --color-foco: #1E40AF;
+  --sombra-reposo: 0 6px 18px rgba(15, 32, 60, 0.07);
+  --sombra-elevada: 0 18px 45px rgba(15, 32, 60, 0.1);
+}
+
+:root[data-variante='clinica'],
+[data-muestra-variante='clinica'] {
+  --color-fondo: #F8FAFC;
+  --color-fondo-alterno: #EDF2F9;
+  --color-superficie: #FFFFFF;
+  --color-superficie-elevada: #FBFDFF;
+  --color-borde: #DADEE3;
+  --color-borde-control: #5E6E88;
+  --color-tinta: #0B1B33;
+  --color-texto: #3C4C66;
+  --color-texto-suave: #5E6E88;
+  --color-primario: #1E40AF;
+  --color-primario-fuerte: #1B3796;
+  --color-sobre-primario: #FFFFFF;
+  --color-acento: #10B981;
+  --color-acento-tinta: #047857;
+  --color-acento-suave: #E7F8F1;
+  --color-urgencia: #DC2626;
+  --color-urgencia-suave: #FEE9E9;
+  --color-foco: #1E40AF;
+  --sombra-reposo: 0 6px 18px rgba(15, 32, 60, 0.07);
+  --sombra-elevada: 0 18px 45px rgba(15, 32, 60, 0.1);
+}
+
+:root[data-variante='calida'],
+[data-muestra-variante='calida'] {
+  --color-fondo: #FFFBF2;
+  --color-fondo-alterno: #FEF3C7;
+  --color-superficie: #FFFDF8;
+  --color-superficie-elevada: #FFFDF6;
+  --color-borde: #E9DBCE;
+  --color-borde-control: #8A6C45;
+  --color-tinta: #3B2A12;
+  --color-texto: #5C4626;
+  --color-texto-suave: #84663E;
+  --color-primario: #B45309;
+  --color-primario-fuerte: #92400E;
+  --color-sobre-primario: #FFFFFF;
+  --color-acento: #4D7C0F;
+  --color-acento-tinta: #3F6212;
+  --color-acento-suave: #F1F7E3;
+  --color-urgencia: #C2410C;
+  --color-urgencia-suave: #FDEBE0;
+  --color-foco: #92400E;
+  --sombra-reposo: 0 6px 18px rgba(120, 53, 15, 0.08);
+  --sombra-elevada: 0 18px 45px rgba(120, 53, 15, 0.12);
+}
+
+:root[data-variante='tech'],
+[data-muestra-variante='tech'] {
+  --color-fondo: #0F172A;
+  --color-fondo-alterno: #152242;
+  --color-superficie: #16233F;
+  --color-superficie-elevada: #111C34;
+  --color-borde: #273650;
+  --color-borde-control: #94C5FF;
+  --color-tinta: #F1F5F9;
+  --color-texto: #C6D2E2;
+  --color-texto-suave: #94A3B8;
+  --color-primario: #06B6D4;
+  --color-primario-fuerte: #0891B2;
+  --color-sobre-primario: #04212B;
+  --color-acento: #22D3EE;
+  --color-acento-tinta: #67E8F9;
+  --color-acento-suave: #12394A;
+  --color-urgencia: #F87171;
+  --color-urgencia-suave: #542A37;
+  --color-foco: #67E8F9;
+  --sombra-reposo: 0 8px 22px rgba(0, 0, 0, 0.35);
+  --sombra-elevada: 0 22px 55px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-variante='eco'],
+[data-muestra-variante='eco'] {
+  --color-fondo: #FFFFFF;
+  --color-fondo-alterno: #EFFDF7;
+  --color-superficie: #FFFFFF;
+  --color-superficie-elevada: #F7FEFB;
+  --color-borde: #D7E9E4;
+  --color-borde-control: #557368;
+  --color-tinta: #06301F;
+  --color-texto: #35544A;
+  --color-texto-suave: #557368;
+  --color-primario: #047857;
+  --color-primario-fuerte: #036049;
+  --color-sobre-primario: #FFFFFF;
+  --color-acento: #0EA97B;
+  --color-acento-tinta: #065F46;
+  --color-acento-suave: #D6FBEA;
+  --color-urgencia: #DC2626;
+  --color-urgencia-suave: #FDE9E9;
+  --color-foco: #036049;
+  --sombra-reposo: 0 6px 18px rgba(4, 120, 87, 0.08);
+  --sombra-elevada: 0 18px 45px rgba(4, 120, 87, 0.12);
+}
+
+:root[data-variante='marca'],
+[data-muestra-variante='marca'] {
+  --color-fondo: #FFFFFF;
+  --color-fondo-alterno: #F4EEF3;
+  --color-superficie: #FFFFFF;
+  --color-superficie-elevada: #FAF6F9;
+  --color-borde: #DDC9DA;
+  --color-borde-control: #A06997;
+  --color-tinta: #531C4B;
+  --color-texto: #77286B;
+  --color-texto-suave: #925389;
+  --color-primario: #77286B;
+  --color-primario-fuerte: #6B2460;
+  --color-sobre-primario: #FFFFFF;
+  --color-acento: #B4C718;
+  --color-acento-tinta: #48704B;
+  --color-acento-suave: #F6F8E3;
+  --color-urgencia: #DC2626;
+  --color-urgencia-suave: #FCE9E9;
+  --color-foco: #77286B;
+  --sombra-reposo: 0 6px 18px rgba(83, 28, 75, 0.07);
+  --sombra-elevada: 0 18px 45px rgba(83, 28, 75, 0.1);
+}

@@ -1,0 +1,84 @@
+.campanasPortada {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  align-items: center;
+  gap: clamp(espaciado(24), 4vw, espaciado(48));
+  padding-block: var(--ritmo-seccion-compacto);
+}
+
+.presentacion {
+  max-width: 52ch;
+}
+
+.presentacion h2 {
+  margin: 0;
+  color: var(--color-tinta);
+  font-family: var(--fuente-titulares);
+  font-size: paso-tipografico(4);
+}
+
+.aviso {
+  margin: espaciado(16) 0 espaciado(24);
+  color: var(--color-texto-suave);
+  max-width: 52ch;
+  font-size: paso-tipografico(0);
+  line-height: 1.7;
+}
+
+.cta {
+  @include boton-primario;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: espaciado(16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rejilla li {
+  @include tarjeta;
+}
+
+.rejilla li > a {
+  @include foco-visible;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rejilla img {
+  @include hueco-de-imagen(16, 9);
+}
+
+.cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: espaciado(4);
+  padding: espaciado(16);
+}
+
+.cuerpo span {
+  @include pildora-etiqueta;
+  align-self: flex-start;
+}
+
+.cuerpo h3 {
+  margin: espaciado(8) 0 0;
+  color: var(--color-tinta);
+  font-family: var(--fuente-titulares);
+  font-size: paso-tipografico(1);
+}
+
+.cuerpo p {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: paso-tipografico(-1);
+  line-height: 1.5;
+}

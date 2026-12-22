@@ -1,0 +1,135 @@
+.informacionContacto {
+  display: flex;
+  flex-direction: column;
+  gap: espaciado(16);
+  font-size: paso-tipografico(0);
+
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  a {
+    @include foco-visible;
+    @include area-tactil-minima;
+    display: inline-flex;
+    align-items: center;
+  }
+  [data-tarjeta-de='datos'] {
+    @include tarjeta;
+    padding: 0;
+
+    &:hover {
+      box-shadow: var(--sombra-reposo);
+    }
+
+    legend {
+      @include eyebrow;
+    }
+  }
+  .mapa {
+    position: relative;
+
+    img {
+      @include hueco-de-imagen(1024, 520);
+      border: 0;
+      border-radius: 0;
+    }
+  }
+
+  .pin {
+    position: absolute;
+    width: espaciado(16);
+    height: espaciado(16);
+    border: $ancho-borde-control solid var(--color-sobre-primario);
+    border-radius: $radio-circulo;
+    background-color: var(--color-primario);
+    box-shadow: var(--sombra-elevada);
+    transform: translate(-50%, -50%);
+  }
+
+  .atribucion {
+    margin: 0;
+    padding: espaciado(8) espaciado(24) 0;
+    font-size: paso-tipografico(-1);
+    color: var(--color-texto-suave);
+  }
+  .bloques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: espaciado(16) espaciado(24);
+    padding: espaciado(24);
+
+    fieldset {
+      display: flex;
+      flex-direction: column;
+      gap: espaciado(4);
+      min-width: 0;
+    }
+    fieldset:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    p:first-of-type,
+    a:first-of-type,
+    dt {
+      color: var(--color-tinta);
+      font-weight: 500;
+    }
+
+    p + p,
+    a + a,
+    dd {
+      color: var(--color-texto-suave);
+      font-size: paso-tipografico(-1);
+    }
+    a {
+      width: fit-content;
+    }
+
+    dl {
+      display: flex;
+      flex-direction: column;
+      gap: espaciado(4);
+      margin: 0;
+
+      div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 espaciado(8);
+        line-height: 1.6;
+      }
+
+      dd {
+        margin: 0;
+      }
+    }
+  }
+}
+.cabecera {
+  grid-column: 1 / -1;
+  max-width: 40rem;
+
+  h2 {
+    margin: 0;
+    color: var(--color-tinta);
+    font-family: var(--fuente-titulares);
+    font-size: paso-tipografico(4);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+
+  h2 + p {
+    margin: espaciado(16) 0 0;
+    color: var(--color-texto-suave);
+    font-size: paso-tipografico(1);
+    line-height: 1.7;
+  }
+}

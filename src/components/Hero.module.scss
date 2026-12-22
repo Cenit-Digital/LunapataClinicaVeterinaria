@@ -1,0 +1,107 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block-start: var(--altura-cabecera);
+  overflow: hidden;
+  background-color: var(--color-tinta);
+  color: var(--color-sobre-primario);
+  isolation: isolate;
+
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-tinta) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-tinta) 76%, transparent) 42%,
+      color-mix(in srgb, var(--color-tinta) 92%, transparent) 100%
+    );
+  }
+
+  > img {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-fondo-alterno);
+    object-fit: cover;
+    object-position: center 42%;
+  }
+}
+.contenido {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding-block: espaciado(32);
+  padding-inline: max(var(--sangrado-lateral), calc((100% - #{$ancho-maximo-contenedor}) / 2));
+  text-align: start;
+}
+
+.contenido h1 {
+  width: min(100%, 896px);
+  margin: 0;
+  color: inherit;
+  font-family: var(--fuente-titulares);
+  font-size: clamp(33px, 6.4vw, 68px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.subtitulo {
+  max-width: 58ch;
+  margin: espaciado(16) 0 0;
+  color: color-mix(in srgb, var(--color-sobre-primario) 90%, transparent);
+  font-size: clamp(16px, 2.2vw, 19.5px);
+  line-height: 1.65;
+}
+
+.acciones {
+  display: flex;
+  margin-top: espaciado(32);
+  a {
+    @include boton-primario;
+    background-color: var(--color-primario);
+    box-shadow: var(--sombra-elevada);
+
+    &:focus-visible {
+      outline-color: var(--color-sobre-primario);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contenido h1 {
+    animation: entrada-del-hero 700ms ease-out backwards;
+    animation-delay: 0ms;
+  }
+
+  .subtitulo {
+    animation: entrada-del-hero 700ms ease-out backwards;
+    animation-delay: 120ms;
+  }
+
+  .acciones {
+    animation: entrada-del-hero 700ms ease-out backwards;
+    animation-delay: 240ms;
+  }
+
+  @keyframes entrada-del-hero {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

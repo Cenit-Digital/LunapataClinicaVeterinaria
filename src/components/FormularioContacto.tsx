@@ -12,7 +12,7 @@ const OPCIONES_MOTIVO: readonly string[] = [
   'Otro',
 ]
 
-const URL_AVISO_LEGAL = 'https://lunapata.com/aviso-legal'
+const URL_AVISO_LEGAL = '/legal.html'
 
 const ID_TITULO = 'formulario-contacto-titulo'
 const ID_NOMBRE = 'formulario-contacto-nombre'

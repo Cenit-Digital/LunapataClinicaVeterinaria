@@ -19,7 +19,7 @@ export interface MapaEstatico {
 
 export const MAPA_ESTATICO: MapaEstatico = {
   ruta: '/img/mapa/villaluna.webp',
-  encuadre: { zoom: 16, teselaX: 32038, teselaY: 24671, recorteY: 198, ancho: 1024, alto: 520 },
+  encuadre: { zoom: 16, teselaX: 32038, teselaY: 24809, recorteY: 150, ancho: 1024, alto: 520 },
   atribucion: 'Plano ilustrativo (dirección ficticia)',
   urlDeLicencia: 'https://lunapata.cenitdigital.es/',
 }

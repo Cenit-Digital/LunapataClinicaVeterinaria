@@ -6,7 +6,7 @@ import type { MetadatosPagina as DatosMetadatosPagina } from '../lib/seo-logica'
 const LOCALE_OPEN_GRAPH = 'es_ES'
 const TIPO_OPEN_GRAPH = 'website'
 
-const DOMINIO_SITIO = 'https://cenit-digital.github.io'
+const DOMINIO_SITIO = 'https://lunapata.cenitdigital.es'
 
 const RUTA_IMAGEN_OPEN_GRAPH = '/img/og/lunapata.png'
 const IMAGEN_OPEN_GRAPH = `${DOMINIO_SITIO}${hrefDeDestino(RUTA_IMAGEN_OPEN_GRAPH)}`

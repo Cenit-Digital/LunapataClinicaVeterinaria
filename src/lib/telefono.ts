@@ -33,20 +33,13 @@ export function normalizarTelefono(valor: string): string {
 }
 
 
+// Demostración: los números son inventados, así que ningún enlace marca ni abre WhatsApp.
 export function enlaceLlamada(valor: string): string {
-  return 'tel:' + normalizarTelefono(valor)
+  normalizarTelefono(valor)
+  return '#contacto'
 }
 
-const PREFIJO_ENLACE_MENSAJERIA = 'https://wa.me/'
-
-
-function sinSimboloMasInternacional(numeroInternacional: string): string {
-  return numeroInternacional.slice(1)
-}
-
-
-export function enlaceMensajeria(valor: string, texto?: string): string {
-  const numero = sinSimboloMasInternacional(normalizarTelefono(valor))
-  const base = PREFIJO_ENLACE_MENSAJERIA + numero
-  return texto === undefined ? base : `${base}?text=${encodeURIComponent(texto)}`
+export function enlaceMensajeria(valor: string, _texto?: string): string {
+  normalizarTelefono(valor)
+  return '#contacto'
 }

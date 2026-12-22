@@ -17,6 +17,7 @@ export const SERVICIOS: readonly BloqueServicio[] = [
       'Odontología',
       'Anestesia inhalatoria',
       'Monitorización',
+      'Seguimiento y control del dolor',
     ],
   },
   {
